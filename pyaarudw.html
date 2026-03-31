@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memory Lane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 20px;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, #ff69b4, #9370db);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+
+        .memory-container {
+            padding: 10px 40px;
+            position: relative;
+            width: calc(50% - 40px);
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 0.8s ease;
+        }
+
+        .memory-container.right {
+            left: 50%;
+            transform: translateX(100px);
+        }
+
+        .memory-container.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .memory-container::after {
+            content: '❤️';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            right: -15px;
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+            font-size: 1.2em;
+            text-align: center;
+            line-height: 30px;
+        }
+
+        .memory-container.right::after {
+            left: -15px;
+        }
+
+        .memory-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .memory-content:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .memory-content h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff69b4;
+            margin: 0 0 10px 0;
+        }
+
+        .memory-content p {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .memory-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .back-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-50%) translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="timeline">
+        <h1 style="text-align: center; font-family: 'Dancing Script', cursive; font-size: 3em; margin-bottom: 50px;">
+            Our Beautiful Journey Together ✨
+        </h1>
+        <!-- Memory containers will be added here by JavaScript -->
+    </div>
+    <a href="hehe.html" class="back-button">Continue Our Journey ➜</a>
+
+    <script>
+        const memories = [
+            { title: "First Message", text: "Till this day, and till the day I die, shall i be grateful for that first text... 💖", details: "There has been a unique kinda happiness ever since that night, something unmatched, irreplaceable, precious. Thank you for responding, MyLove" },
+            { title: "First Call", text: "A ghost story, that started our forever... 📱", details: "Hahahah, it really started off with that ghost story, and i fell in love with your Laugh <3" },
+            { title: "First Laugh Together", text: "Your laughter became my favorite sound... 😊", details: "The melody it brings to my ears, its the music i would always want to hear" },
+            { title: "And We Slept Together", text: "Who knew the comfort youd bring... 😴", details: "I remember that night, you wanted to go, but i did not go, i borderline forced you to sleep with me hahaha, maybe i just didnt wanna let go of you, ever." },
+            { title: "Our First Fight", text: "Loved Opening up my heart towards you... 🐣", details: "You really tried to run ASAP, but come on baby, I didnt want you to sleep alone, you thought Id let u run? Never." },
+            { title: "Reel Partners", text: "And we started making each other laugh in our own ways... 🤳", details: "We really kicked it off with our reels and always on instagram, I love my reel relation with you, Its a huge highlight of my life :*" },
+            { title: "Pehla Deedar", text: "Oh meri Manzr e Haseen Jee... 🌹", details: "I was star struck the day i saw you, i could not believe my eyes, it toook me a couple days, and in those couple of days, everywhere id go, id see u infront of my eyes, lost in your thoughts, I did not know someone could be this beatiful, but here you are." },
+            { title: "Your Comfort", text: "Hours of care under the stars... 🌟", details: "You understood me right away somehow, You knew exactly whatsup, and you gave me a hug, and you knew exactly what to say. And i will always be grateful to you, My love!" },
+            { title: "Mera Pehla Shayr", text: "Dil se khushi hui keh aap ne itne dil se suna... 🎁", details: "Yunh jo aap mere gullistan mein tashreef laye, zameen tarr hui, phool khil gaye.....kia kahay thay ham, Sach kahay thay🌹" },
+            { title: "'First' Race Together, 2nd April, 2023", text: "VROOM VROOM WE GOT INTO IT...🏎", details: "We got into it and WE GOT HAMILTON ON THE PODIUM BABY!!!! " },
+            { title: "Your First Birthday", text: "A Wonderful, Joyous Day... 🎆", details: "A wonderful night, a wonderful morning, (we got ham on podium), crazy laughs, loads of love, unmatchd comfiness. I remeber it was my exam next day right? and i was up in the morning going in before exam sitting on the bench, calling with you, and then i went in. It was comfy, i love wishing you, AND GUESS WHAT???? ITS YOUR BIRTHDAY AAJ BHE!!! HAPPY BIRTHDAY BABYYYYYYAYYAYSGDAHDA MERI JAAAAAAAAAAAAAAAN!!" },
+            { title: "First Exams together? Hahaha", text: "Strengthens me; Your Support... 💁‍♂️", details: "The way you always look out for me, the way you always care for me, and state the best for me, Its too wonderful of a thing to ever happen, Thanku for always believing in me Beea Jee, Thank you." },
+            { title: "My First Birthday", text: "You really wished me happy... ☺", details: "To this day, all and everything lives in my heart in my sandookchi, You made it a happy birthday, and i had a Happy Birthday, for the first time <3" },
+            { title: "Move Nights", text: "Always falling asleep... ⭐", details: "We really started watching movies late together, and we are always falling asleep, I wish we could watch it in one bed, then we wont fall asleep but have more fun hehe. I LOVE THE MOVIES TOGETHER, ITS INSANELY COMFY! And you always show me somereally cute comfy movies, I love them mylove!" },
+            { title: "First Sick together", text: "Sardiaan agayi thein boss... 🌧️", details: "You always take care of this big boy like your lil boy, and this big boy loves crumbling in your arms, whenever he wants to. My Precious Love." },
+            { title: "First New Years", text: "Oh how you caught me by surprise... ☀️", details: "I was speechless for straight 10mins yk,or more, You made me feel so speacial (like u always do), it was a huge warm hug, and i fell Beea Jee, (fallen frm day one), I loved starting my Year with you <3" },
+            { title: "Spending time in all the Veliyan", text: "You stuck around, and u never went away... 🛍️", details: "You supported me, kept by my side, and i always felt like i have someone to make proud, and i hope i do." },
+            { title: "Indulged in Each Others Lives", text: "How wonderfully we converged... 💘", details: "We became crucial for each other, for us too, for our well being, and when did the beautiful friendship burned itself into Lovers, Its beautiful. Thanku For Exisitng, My Love." },
+            { title: "Our Birthdays Again", text: "Sharing slices and stories... 🎊", details: "The joy we bring on each others face, Id stay alive for us to be the reason to stay joyous as such, Always." },
+            { title: "Then i moved out", text: "How you held me... 🦋", details: "You made me bloom, and stuck by me until i did fully bloom. You are someone i truly appreciate with everything inside of me, You make a huge difference. I am so happy to Have You Beea Jee." },
+            { title: "Morning Calls Routine", text: "Sweet treats and sweeter moments... 🍦", details: "Life shifted and we shifted to morning calls, and we made the most out of it too ;)." },
+            { title: "My First Meal by You", text: "Oh Unmatched...🍕", details: "That meal has been my fav meal to this day, how smth was just so homely with it. I wish to eat with you, feed you, and always be with my home like that" },
+            { title: "Our strict patch", text: "We had our ups and downs...", details: "Things started feeling tense a little, We really had to fight through. But ig its right when they say, its not real love, if it doesnt feel tough somestimes" },
+            { title: "No Bedrooom :(", text: "Wasn't that so strict as well...", details: "Its crazy we went through that as well. Its so crazy, we rlly yearned and looked forward to the smallest times together, and again, we made it through my love." },
+            { title: "Some little sortings", text: "We did not give up...", details: "It all has been starting to fall back into place, one by one, piece by piece. And I hope i fall nothing but in your arms, and so do you. In my arms." },
+            { title: "Then i moved back in", text: "Ooooof, bumpy ride", details: "I love the fact that you stuck around, u never made me feel bad, u always saw me, cherished even a second spent with me, never left, never doubted me, always believed in me, and did not let go. New Normals, My Love." },
+            { title: "Another Ramadan..", text: "And another Eid", details: "I loved the ramadan with you, i actually really missed u beea, i really wanted to have pakoray with you, like really really." },
+            { title: "Another Eid Together", text: "Oh,, Blissful", details: "Muje sharam aagayi thi beea, aap bohot khoobsurat lag rahi thein. I love the H, u put on you. You make me feel so loved, and taken care of. I am your special man." },
+            { title: "Your Lucky Boy", text: "Thats me :3 ", details: "New Normals, Newer specials, Always Blissful, Careful, Beautiful, Pretty, Sweet, Making me feel special. You are on my mind and in my heart, all the fucking time my love. Thank you, For Everything, Always!" },
+            { title: "Blessings", text: "Colors in the sky, love in our hearts... 🌅", details: "You are my most blissful blessing ever Beea Jee. YOU!" },
+            { title: "My Promise", text: "The beginning of forever... 💫", details: "And we shall keep making more memories together. Syeda Beea Hassa, Harib ki Jaaan." }
+        ];
+
+        function createStars() {
+            const stars = document.querySelector('.stars');
+            for(let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = '2px';
+                star.style.height = '2px';
+                star.style.background = 'white';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animation = `twinkle ${1 + Math.random() * 3}s infinite`;
+                stars.appendChild(star);
+            }
+        }
+
+        function createMemoryElements() {
+            const timeline = document.querySelector('.timeline');
+            memories.forEach((memory, index) => {
+                const container = document.createElement('div');
+                container.className = `memory-container ${index % 2 === 0 ? 'left' : 'right'}`;
+                
+                container.innerHTML = `
+                    <div class="memory-content" onclick="toggleDetails(this)">
+                        <h2>${memory.title}</h2>
+                        <p>${memory.text}</p>
+                        <div class="memory-details">
+                            <p>${memory.details}</p>
+                        </div>
+                    </div>
+                `;
+                
+                timeline.appendChild(container);
+            });
+        }
+
+        function toggleDetails(element) {
+            const details = element.querySelector('.memory-details');
+            const currentDisplay = details.style.display;
+            details.style.display = currentDisplay === 'block' ? 'none' : 'block';
+            
+            if(details.style.display === 'block') {
+                createFloatingHearts(element);
+            }
+        }
+
+        function createFloatingHearts(element) {
+            const rect = element.getBoundingClientRect();
+            for(let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-hearts';
+                heart.innerHTML = '💖';
+                heart.style.left = `${rect.left + Math.random() * rect.width}px`;
+                heart.style.top = `${rect.top + rect.height}px`;
+                heart.style.animation = `float-up ${2 + Math.random()}s ease-out forwards`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }
+        }
+
+        function checkScroll() {
+            const containers = document.querySelectorAll('.memory-container');
+            containers.forEach(container => {
+                const rect = container.getBoundingClientRect();
+                if(rect.top <= window.innerHeight * 0.8) {
+                    container.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('load', () => {
+            createStars();
+            createMemoryElements();
+            checkScroll();
+        });
+
+        window.addEventListener('scroll', checkScroll);
+    </script>
+</body>
+</html>
